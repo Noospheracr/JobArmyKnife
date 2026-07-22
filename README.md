@@ -1,27 +1,90 @@
-# JOBARMYKNIFE
-#JobArmyKnife offers a suite of AI-driven tools, primarily leveraging ChatGPT-4, designed to refine your resume and cover letter in your job search journey.
+# Job Army Knife
 
-## Motivation
-* Created as part of the ["Prompting for AI Ops" certification program from The AI Exchange](https://courses.theaiexchange.com/courses/prompting-for-ai-ops-bootcamp?ref=afe18c).
-* Designed to simplify the often complex and rule-driven task of crafting impactful resumes and cover letters.
-* Developed by summarizing insights from LinkedIn articles and interactive sessions with ChatGPT.
-* Aims to ease your job search without costing you time or money.
+**A human-in-the-loop prompt toolkit for clearer, evidence-backed job applications.**
 
-## Goal
-The free tools available here aim to enhance, not replace, the core elements of your job search toolkit—your resume and cover letter.
+Job Army Knife packages two structured AI-assisted workflows for a recurring job-search challenge: turning real experience into focused, credible application materials without inventing achievements or losing the applicant's voice.
 
-## Assumptions
-* Everyone has valuable experiences; the challenge is articulating them effectively in your resume and cover letter.
-* These tools are designed to maximize the impact of your existing achievements.
-* Detailed instructions are included to ensure that ChatGPT's outputs are accurate and relevant. Please ensure your initial resume is as comprehensive as possible.
+Created by [Max Sequeira](https://noospheracr.com/about) during The AI Exchange's Prompting for AI Ops program, this repository is maintained as a transparent learning project and practical reference. It is a prompt library—not a hosted application—and the final judgment always belongs to the user.
 
-## Instructions for Use
-* Prepare your resume in a text document and format it using standardized markdown. Here's [a helpful Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet).
-* For the "Cover Letter Draft Generator," follow the same procedure for the job description you're targeting.
-* Head over to [OpenAI Playground](https://platform.openai.com/playground). If you have not done so before, open an account and that will include free credits for you to use the Playground.
-* Open any of the tools below, and follow the instructions provided:
-* * [Tool 1: Job Achivement Descriptions Optimizer](https://github.com/Noospheracr/JobArmyKnife/blob/main/TOOL%201:%20JOB%20DESCRIPTION%20ITEM%20OPTIMIZER)
-* * [Tool 2: Cover Letter DRAFT Generator](https://github.com/Noospheracr/JobArmyKnife/blob/main/TOOL%202:%20COVER%20LETTER%20DRAFT%20GENERATOR) 
+## What is included
 
-## Support
-* Please feel free to contact me if you have any questions or suggestions! 
+| Workflow | Purpose | Primary inputs | Output |
+| --- | --- | --- | --- |
+| [Achievement Description Optimizer](./TOOL%201:%20JOB%20DESCRIPTION%20ITEM%20OPTIMIZER) | Reframe task-heavy résumé bullets around contribution, evidence, and impact. | Role, company, dates, and current experience bullets | A concise set of achievement-oriented résumé bullets |
+| [Cover Letter Draft Generator](./TOOL%202:%20COVER%20LETTER%20DRAFT%20GENERATOR) | Build a tailored first draft grounded in the applicant's résumé and the target role. | Résumé, job description, company context, and relevant keywords | A structured, one-page cover-letter draft |
+
+The source prompts were originally written for ChatGPT and the OpenAI Playground. They can be adapted to current chat interfaces or other general-purpose language models, but behavior will vary by model and provider.
+
+## How the workflow works
+
+```mermaid
+flowchart LR
+    A[Résumé evidence] --> D[Selected prompt workflow]
+    B[Target role] --> D
+    C[Company context] --> D
+    D --> E[AI-assisted draft]
+    E --> F[Accuracy, evidence, and tone review]
+    F --> G[Final application material]
+```
+
+The operating principle is simple: **AI helps structure and challenge the draft; the applicant owns the facts, decisions, and final language.**
+
+## Quick start
+
+1. Choose the workflow that matches the task.
+2. Open the corresponding prompt file and read the complete instructions.
+3. Copy the workflow into your preferred AI assistant, adapting system-instruction placement to that interface.
+4. Provide only the information the workflow requests.
+5. Review every sentence against your source résumé and supporting evidence.
+6. Revise for accuracy, tone, brevity, and fit before using the result.
+
+No API setup or software installation is required for the prompt-only workflows. Access requirements and possible costs depend on the AI provider you choose.
+
+## Prompt-design principles
+
+The two workflows use a common structure:
+
+- **Progressive context capture** before drafting.
+- **Explicit output constraints** for focus and consistency.
+- **Evidence grounding** to reduce unsupported claims.
+- **Audience alignment** around the hiring manager and target role.
+- **Human review gates** before any material is submitted.
+- **Iterative revision** instead of treating the first response as final.
+
+## Responsible use
+
+- Never add metrics, credentials, employers, responsibilities, or outcomes that you cannot substantiate.
+- Treat generated content as a draft, not as verified professional advice.
+- Remove confidential client information, sensitive personal data, and unnecessary identifiers before sharing material with an AI provider.
+- Check the privacy, retention, and acceptable-use terms of the provider you use.
+- Preserve your own voice. A polished application should still sound like the person who will attend the interview.
+- Follow each employer's application rules and disclose AI assistance when required.
+
+This repository does not collect or process user data. Any information pasted into a third-party AI service is governed by that provider's policies.
+
+## Project status
+
+**Public learning project — usable, documented, and open to improvement.**
+
+The current release contains the two original prompt workflows. The next iteration is intended to make the library more model-neutral and easier to evaluate with repeatable examples.
+
+### Roadmap
+
+- Modernize the individual prompt instructions for current AI interfaces.
+- Add synthetic before-and-after examples that do not expose applicant data.
+- Add an evidence and hallucination review checklist.
+- Separate reusable prompt modules from provider-specific operating instructions.
+- Document test cases for tone, factuality, and role alignment.
+
+## Explore the wider system
+
+Job Army Knife is one part of a broader portfolio covering MarTech, eCommerce, customer data, analytics, and practical agentic AI:
+
+- [Job Army Knife project page](https://noospheracr.com/projects/job-army-knife)
+- [Max Sequeira portfolio](https://noospheracr.com)
+- [LinkedIn](https://www.linkedin.com/in/max-sequeira-g/)
+- [GitHub profile](https://github.com/Noospheracr)
+
+## Feedback
+
+Questions, improvement ideas, and responsible-use observations are welcome through [GitHub Issues](https://github.com/Noospheracr/JobArmyKnife/issues).
